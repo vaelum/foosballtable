@@ -55,12 +55,14 @@ else:
     st.session_state["team1"] = defaultWinning
     st.session_state["team2"] = defaultLoosing
 
-gameResult = st.pills("Game result", [whitespaces + "2:0" + whitespaces, whitespaces + "2:1" + whitespaces])
+gameResult20 = whitespaces + "2:0" + whitespaces
+gameResult21 = whitespaces + "2:1" + whitespaces
+gameResult = st.pills("Game result", [gameResult20, gameResult21])
 change = 2
-if gameResult == "2:1":
+if gameResult == gameResult21:
     change = 1
 if len(winningPlayers) > 2 or len(winningPlayers) < 1 or len(loosingPlayers) > 2 or len(loosingPlayers) < 1:
-    st.info("select betweenn 1 and 2 players for each team")
+    st.info("select between 1 and 2 players for each team")
 elif set(winningPlayers) & set(loosingPlayers):
     st.error("player can not be both on winning and loosing team")
 else:
